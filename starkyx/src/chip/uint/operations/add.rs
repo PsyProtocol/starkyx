@@ -212,7 +212,9 @@ impl<F: PrimeField64> Instruction<F> for ByteArrayAdd<4> {
             .map(|x| x.as_canonical_u64() as u8 == 1)
             .unwrap_or(false);
 
-        let (result, result_carry) = a_val.carrying_add(b_val, in_carry_val);
+        let (tmp, c1) = a_val.overflowing_add(b_val);
+        let (result, c2) = tmp.overflowing_add(in_carry_val as _);
+        let result_carry = c1 || c2;
         let result_bytes = result.to_le_bytes().map(|x| F::from_canonical_u8(x));
 
         writer.write(&self.result, &result_bytes, row_index);
@@ -234,7 +236,9 @@ impl<F: PrimeField64> Instruction<F> for ByteArrayAdd<4> {
             .map(|x| x.as_canonical_u64() as u8 == 1)
             .unwrap_or(false);
 
-        let (result, result_carry) = a_val.carrying_add(b_val, in_carry_val);
+        let (tmp, c1) = a_val.overflowing_add(b_val);
+        let (result, c2) = tmp.overflowing_add(in_carry_val as _);
+        let result_carry = c1 || c2;
         let result_bytes = result.to_le_bytes().map(|x| F::from_canonical_u8(x));
 
         writer.write(&self.result, &result_bytes);

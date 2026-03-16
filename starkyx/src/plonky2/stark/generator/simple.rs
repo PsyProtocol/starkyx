@@ -76,7 +76,7 @@ where
         &self,
         witness: &PartitionWitness<L::Field>,
         out_buffer: &mut GeneratedValues<L::Field>,
-    ) {
+    ) -> Result<(), anyhow::Error> {
         let public_inputs = witness.get_targets(&self.public_input_targets);
 
         let proof = StarkyProver::<L::Field, C, D>::prove(
@@ -90,6 +90,7 @@ where
         set_stark_proof_target(out_buffer, &self.proof_target, &proof);
 
         self.trace_generator.reset();
+        Ok(())
     }
 
     fn serialize(

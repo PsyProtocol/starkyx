@@ -77,6 +77,8 @@ impl<F: RichField + Extendable<D>, C: CurtaConfig<D, F = F>, const D: usize> Air
                 *pow_witness,
                 degree_bits,
                 &config.fri_config,
+                None,
+                None,
             ),
         }
     }

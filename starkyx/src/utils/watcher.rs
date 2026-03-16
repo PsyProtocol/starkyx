@@ -60,7 +60,7 @@ impl<F: RichField + Extendable<D>, const D: usize> SimpleGenerator<F, D> for Wat
         unimplemented!()
     }
 
-    fn run_once(&self, witness: &PartitionWitness<F>, _out_buffer: &mut GeneratedValues<F>) {
+    fn run_once(&self, witness: &PartitionWitness<F>, _out_buffer: &mut GeneratedValues<F>) -> Result<(), anyhow::Error> {
         let values: Vec<u64> = self
             .targets
             .iter()
@@ -72,5 +72,6 @@ impl<F: RichField + Extendable<D>, const D: usize> SimpleGenerator<F, D> for Wat
             format!("[Watch] {}: {:?}", self.log, values)
         };
         log!(Level::Info, "{}", formatted_log);
+        Ok(())
     }
 }

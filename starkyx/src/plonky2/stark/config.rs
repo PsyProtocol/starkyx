@@ -92,6 +92,7 @@ impl<C: CurtaConfig<D>, const D: usize> StarkyConfig<C, D> {
         PolynomialBatch::<C::F, C::GenericConfig, D>::from_values(
             trace_cols, rate_bits, false, cap_height, timing, None,
         )
+        .unwrap()
     }
 }
 

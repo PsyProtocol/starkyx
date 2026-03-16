@@ -90,7 +90,7 @@ where
 
             let commitment = PolynomialBatch::<F, C::GenericConfig, D>::from_values(
                 trace_cols, rate_bits, false, cap_height, timing, None,
-            );
+            ).unwrap();
             challenger.observe_elements(&global_values[id_0..id_1]);
             let cap = commitment.merkle_tree.cap.clone();
             challenger.observe_cap(&cap);
@@ -175,7 +175,7 @@ where
             config.fri_config.cap_height,
             timing,
             None,
-        );
+        ).unwrap();
 
         let quotient_polys_cap = quotient_commitment.merkle_tree.cap.clone();
         challenger.observe_cap(&quotient_polys_cap);
@@ -202,6 +202,8 @@ where
             &initial_merkle_trees,
             challenger,
             &fri_params,
+            None,
+            None,
             timing,
         );
 

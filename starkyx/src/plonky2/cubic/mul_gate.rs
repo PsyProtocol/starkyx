@@ -196,7 +196,7 @@ impl<F: RichField + Extendable<D>, const D: usize> SimpleGenerator<F, D>
             .collect()
     }
 
-    fn run_once(&self, witness: &PartitionWitness<F>, out_buffer: &mut GeneratedValues<F>) {
+    fn run_once(&self, witness: &PartitionWitness<F>, out_buffer: &mut GeneratedValues<F>) -> Result<(), anyhow::Error> {
         let extract_extension = |range: Range<usize>| -> CubicElement<F> {
             let t = CubicElement::from_range(self.row, range);
             t.get(witness)
@@ -211,6 +211,7 @@ impl<F: RichField + Extendable<D>, const D: usize> SimpleGenerator<F, D>
         let computed_output = (multiplicand_0 * multiplicand_1) * self.const_0;
 
         output_target.set(&computed_output, out_buffer);
+        Ok(())
     }
 
     fn serialize(&self, dst: &mut Vec<u8>, _common_data: &CommonCircuitData<F, D>) -> IoResult<()> {

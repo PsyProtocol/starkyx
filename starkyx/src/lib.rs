@@ -1,6 +1,5 @@
 #![cfg_attr(not(feature = "std"), no_std)]
 #![allow(clippy::new_without_default)]
-#![feature(bigint_helper_methods)]
 
 extern crate alloc;
 
